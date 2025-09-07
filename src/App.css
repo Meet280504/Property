@@ -1,0 +1,565 @@
+@import "tailwindcss";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.container {
+  margin: 0 auto;
+  width: 100%;
+  height: 100%;
+  max-width: 1200px !important;
+}
+
+.backgroundimage {
+  height: 100vh;
+  width: 100%;
+  background-image: url(../public/Assets/p7.png);
+  background-size: cover;
+  background-position: center;
+  /* margin-top: -20px; */
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  position: absolute;
+  width: 100%;
+}
+
+.logo img {
+  height: 50px;
+}
+
+.menu ul {
+  display: flex;
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  color: white;
+}
+
+.menu ul li {
+  margin: 0 10px;
+  color: white;
+  /* font-size: large; */
+}
+
+.menu ul a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  transition: color 0.3s;
+}
+
+.menu ul a:hover {
+  color: #FFD700;
+}
+
+/* Hamburger Menu */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 3;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background-color: white;
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+/* Mobile Menu */
+@media (max-width: 768px) {
+  .menu {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    width: 100%;
+    background-color: rgba(18, 29, 39, 0.95); 
+    padding: 15px 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease-in-out;
+    z-index: 1;
+  }
+  .headercontent{
+    display: none;
+  }
+  .navbar{
+    margin-top: 0px;
+  }
+
+  .menu ul {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .menu ul li {
+    margin: 15px 0;
+  }
+
+  .menu.active {
+    display: flex;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}
+
+
+body {
+    overflow: overlay;
+}
+
+@media (min-width: 800px) {
+    .menu {
+        max-height: calc(6.5vw + 1px);
+    }
+}
+
+.menu {
+    position: fixed;
+    width: 100%;
+    background-color: #ffffff;
+    z-index: 10;
+    /* border-bottom: 1px solid #ffffff; */
+    transition: background-color 250ms ease-in, color 250ms ease-in;
+}
+@media (min-width: 800px) {
+    .lp {
+        height: 100dvh;
+    }
+}
+
+@media (min-width: 800px) {
+    .menu .container {
+        justify-content: center;
+    }
+}
+
+.menu .container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.menu-btn svg {
+    width: 50px;
+    height: 50px;
+    fill: #B27702;
+}
+
+.menu-btn {
+    background-color: transparent;
+    border: none;
+}
+
+.lp {
+    position: relative;
+    width: 100%;
+    height: 60dvh;
+    overflow: hidden;
+}
+*, ::after, ::before {
+    box-sizing: border-box;
+}
+
+.lp img.bg, .lp video.bg
+ {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: -1;
+}
+
+*, ::after, ::before {
+    box-sizing: border-box;
+}
+
+.lp .content {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: hsl(from #03045E h calc(s * 2) calc(l / 5) / 0.6);
+    color: #ffffff;
+    text-align: center;
+}
+
+@media (min-width: 800px) {
+    .lp .content h1 {
+        margin-top: unset;
+    }
+}
+
+.lp .content h1 {
+    font-weight: 700;
+    font-size: clamp(3rem, calc(4vw + 1px), 6rem);
+    margin-top: 15vw;
+}
+
+.container--scoll-icon {
+    position: absolute;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 24px;
+    height: 24px;
+    text-decoration: none;
+}
+
+move animation {
+    opacity: 0.0447827;
+    transform: matrix3d(0.517043, 0, 0, 0, 0, 0.517043, 0, 0, 0, 0, 0.517043, 0, 0, 1.02257, 0, 1);
+}
+
+.chevron:first-child {
+    animation: move 3s ease-out 1s infinite;
+}
+.chevron {
+    position: absolute;
+    width: 28px;
+    height: 8px;
+    opacity: 0;
+    transform: scale3d(0.5, 0.5, 0.5);
+    animation: move 3s ease-out infinite;
+}
+
+/* custom.css (import this after Tailwind's directives in index.css) */
+.partners {
+    width: 100%;
+    background-image: linear-gradient(to bottom, hsl(from #03045E calc(h / 1.2) s 90% / 0.8), rgba(255, 255, 255, 0.6) 80%, hsl(from #03045E calc(h / 1.2) s 90% / 0.8)), url(../src/Assets/op-bg.webp);
+    background-size: cover;
+    background-position: center center;
+}
+*, ::after, ::before {
+    box-sizing: border-box;
+}
+
+element.style {
+    --clr-strip-bg: #ffffff;
+    --clr-strip: var(--clr-p);
+}
+.section-heading {
+    text-align: center;
+    position: relative;
+    color: var(--clr-p);
+    font-weight: 700;
+    font-size: 2rem;
+    padding-bottom: calc(0.75vw + 1px);
+    margin-top: calc(2vw + 1px);
+}
+
+@media (min-width: 800px) {
+    .partner-slider {
+        margin-block: 6rem 3rem;
+    }
+}
+
+.partner-slider {
+    margin-block: 3rem 0;
+}
+
+.partner-slider .glide__arrows {
+    position: absolute;
+    top: 15%;
+    left: 0;
+    width: 100%;
+    transform: translateY(-50%);
+    display: flex
+;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.partner-slider .glide__arrow {
+    border: none;
+    background: transparent;
+}
+
+
+.why {
+    width: 100%;
+    min-height: 350px;
+    background-image: linear-gradient(145deg, hsl(from #03045E h s l / 0.8) 10%, hsl(from #000000 h s l / 0.8)), url(../src/Assets/why-bg.webp);
+    background-size: cover;
+    background-position: top center;
+    background-attachment: fixed;
+}
+
+element.style {
+    --clr-strip-bg: #fbbf24;
+    --clr-strip: var(--clr-p);
+}
+.section-heading {
+    text-align: center;
+    position: relative;
+    color: #fbbf24;
+    font-weight: 700;
+    font-size: 2rem;
+    padding-bottom: calc(0.75vw + 1px);
+    margin-top: calc(2vw + 1px);
+}
+
+.why-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: baseline;
+    text-align: center;
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .col-md-3 {
+        flex: 0 0 auto;
+        width: 25%;
+    }
+}
+
+
+.about-expo .about-expo-img {
+    position: relative;
+    width: 90%;
+    height: 90%;
+    --border-r: 20px 20px 80px 20px;
+}
+
+element.style {
+    --clr-strip-bg: #fbbf24;
+    --clr-strip: var(--clr-p);
+}
+.section-heading {
+    text-align: center;
+    position: relative;
+    color: #fbbf24;
+    font-weight: 700;
+    font-size: 2rem;
+    padding-bottom: calc(0.75vw + 1px);
+    margin-top: calc(2vw + 1px);
+}
+
+
+.section-chart {
+    background-color: #F2F2F2;
+}
+
+element.style {
+    --clr-strip-bg: #d7d7d7;
+    --clr-strip: var(--clr-p);
+}
+.section-heading {
+    text-align: center;
+    position: relative;
+    color: #fbbf24;
+    font-weight: 700;
+    font-size: 2rem;
+    padding-bottom: calc(0.75vw + 1px);
+    margin-top: calc(2vw + 1px);
+}
+
+element.style {
+    min-height: 365px;
+}
+.chart {
+    x: 0;
+    y: 0;
+    width: 80%;
+    height: 300px;
+}
+
+.apexcharts-canvas {
+    position: relative;
+    /* user-select: none; */
+}
+
+.apexcharts-tooltip.apexcharts-theme-light {
+    border: 1px solid #e3e3e3;
+    background: rgba(255, 255, 255, .96);
+}
+
+.apexcharts-xaxistooltip{
+    padding: 9px 10px;
+    transition: .15s ease all;
+}
+
+.section-heading {
+    text-align: center;
+    position: relative;
+    color: #fbbf24;
+    font-weight: 700;
+    font-size: 2rem;
+    padding-bottom: calc(0.75vw + 1px);
+    margin-top: calc(2vw + 1px);
+}
+
+.open-form {
+    border: 2px solid #fbbf24;
+    border-radius: 25px;
+    padding: 4vw 4vw 4vw 4vw;
+}
+
+/* @media (min-width: 800px) {
+    .form-layout {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+.form-layout {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    grid-gap: 2vw;
+} */
+
+.iti {
+    position: relative;
+    display: inline-block;
+}
+
+.iti--allow-dropdown .iti__country-container {
+    right: auto;
+    left: 0;
+}
+.iti__country-container {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    padding: var(--iti-border-width);
+}
+
+.iti__selected-country-primary {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 var(--iti-arrow-padding) 0 var(--iti-spacer-horizontal);
+}
+
+.iti--inline-dropdown .iti__dropdown-content {
+    position: absolute;
+    z-index: 2;
+    margin-top: 3px;
+    margin-left: calc(var(--iti-border-width) * -1);
+    border: var(--iti-border-width) solid var(--iti-border-color);
+    box-shadow: 1px 1px 4px rgba(0, 0, 0, .2);
+}
+
+.iti__dropdown-content {
+    border-radius: 3px;
+    background-color: var(--iti-dropdown-bg);
+}
+.iti__hide {
+    display: none;
+} 
+
+.iti--inline-dropdown .iti__country-list {
+    max-height: 185px;
+}
+
+.iti__country-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    overflow-y: scroll; 
+}
+
+.iti * {
+    box-sizing: border-box;
+}
+
+input, .form-layout input, select, .form-layout select {
+    padding: 1rem;
+    font: inherit;
+    font-size: 1.1rem;
+    background-color: hsl(from #fbbf24 h s l / 0.1);
+    border-radius: 10px;
+    border: #fbbf24;
+    width: full;
+}
+
+.scroll-form {
+    top: 35%;
+    right: -350px;
+    align-items: flex-start;
+    transition: right 250ms ease-in;
+    position: fixed;
+}
+@media (max-width: 799px) {
+    footer {
+        padding-bottom: 40px;
+    }
+}
+
+@media (min-width: 800px) {
+    .btn-scroll-form {
+        padding: 1.2rem 0.5rem;
+        writing-mode: vertical-rl;
+        font-weight: 400;
+    }
+}
+.btn-scroll-form {
+    background-color: #fbbf24;
+    color: #FFD700;
+    border: 0;
+    padding: 0.8rem 1.5rem;
+    font-size: clamp(14px, calc(1vw + 1px), 2rem);
+    text-transform: uppercase;
+}
+
+.scroll-form form {
+    width: 350px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background-color: #ffffff;
+    padding: 1.5rem 1rem;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+@media (max-width: 799px) {
+    footer {
+        padding-bottom: 40px;
+    }
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links li {
+  margin-bottom: 8px;
+}
+
+.footer-links a {
+  text-decoration: none;
+  color: #fff;
+}
+
+.footer-links a:hover {
+  color: #fbbf24; /* Tailwind yellow-500 shade */
+}
+
+.footer-links-heading {
+  font-weight: 600;
+  color: #fbbf24; /* Yellow heading */
+  margin-bottom: 12px;
+}
+

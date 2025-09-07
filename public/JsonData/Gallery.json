@@ -1,0 +1,57 @@
+[
+    {
+        "title": "Grilled Roast Meat",
+        "type": "greenhouse",
+        "image":"/Assets/g1.png" 
+    },
+    {
+        "title": "Ginger Chicken Kabob",
+        "type": "greenhouse",
+        "image": "/Assets/g2.png"
+    },
+    {
+        "title": "Tandoori Fish",
+        "type": "greenhouse",
+        "image": "/Assets/g3.png"
+    },
+    {
+        "title": "Night Life",
+        "type": "corporate",
+        "image": "/Assets/g4.png"
+    },
+    {
+        "title": "Events Images",
+        "type": "officespace",
+        "image": "/Assets/g5.png"
+    },
+    {
+        "title": "Indoors",
+        "type": "officespace",
+        "image": "/Assets/g6.png"
+    },
+    {
+        "title": "Grilled Potato Pizza",
+        "type": "residential",
+        "image": "/Assets/g7.png"
+    },
+    {
+        "title": "Mexican Cheese Burger",
+        "type": "residential",
+        "image": "/Assets/g8.png"
+    },
+    {
+        "title": "Raspberry Cupcake Dessert",
+        "type": "luxapartment",
+        "image": "/Assets/g9.png"
+    },
+    {
+        "title": "Little India Cosmo",
+        "type": "corporate",
+        "image": "/Assets/g10.png"
+    },
+    {
+        "title": "American Grilled Chicken",
+        "type": "luxapartment",
+        "image": "/Assets/g11.png"
+    }
+]
